@@ -3,7 +3,10 @@ allowBuilds:
 
 overrides:
   serialize-javascript: ^7.1.3
+  # GHSA-hvp5-3mrg-q5hg / GHSA-vp89-2qrg-8fwc: 修复 Upgrade 请求导致的远程拒绝服务
+  http-proxy-middleware: ^4.2.2
 
 minimumReleaseAgeExclude:
   - webpack-dev-server@6.1.0
   - serialize-javascript@7.1.3
+  - http-proxy-middleware@4.2.2
