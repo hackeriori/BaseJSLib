@@ -5,8 +5,14 @@ overrides:
   serialize-javascript: ^7.1.3
   # GHSA-hvp5-3mrg-q5hg / GHSA-vp89-2qrg-8fwc: 修复 Upgrade 请求导致的远程拒绝服务
   http-proxy-middleware: ^4.2.2
+  # GHSA-ghv9-86vm-4v8m / GHSA-m6qr-m48x-3xhh / GHSA-w3gc-668g-rf8f: 修复 Windows 下 spawn 命令注入
+  cross-spawn: ^7.1.2
+  # GHSA-37g9-w4hg-h9qr: 修复 pong 响应无上限导致的内存耗尽
+  ws: ^8.23.1
 
 minimumReleaseAgeExclude:
   - webpack-dev-server@6.1.0
   - serialize-javascript@7.1.3
   - http-proxy-middleware@4.2.2
+  - cross-spawn@7.1.2
+  - ws@8.23.1
