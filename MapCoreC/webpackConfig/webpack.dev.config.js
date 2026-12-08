@@ -3,8 +3,9 @@ const {resolve} = require('path');
 
 module.exports = {
   //devtool: 'eval-source-map',
+  //注意：pnpm 的 node_modules 全靠符号链接，关闭 symlinks 会导致 @vue/runtime-dom 等无法解析。
   resolve: {
-    symlinks: false,
+    symlinks: true,
   },
   devtool: 'eval-cheap-module-source-map',
   entry: resolve(__dirname, '../src/index.ts'),
@@ -40,11 +41,8 @@ module.exports = {
     //自动打开浏览器
     open: true
   },
-  externals: [
-    {
-      vue: 'Vue'
-    }
-  ],
+  //Vue3 由 webpack 直接打包，不再依赖页面上的全局 Vue
+  externals: [],
   optimization: {
     removeAvailableModules: false,
     removeEmptyChunks: false,

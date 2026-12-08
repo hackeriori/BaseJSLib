@@ -8,47 +8,52 @@
 </template>
 
 <script lang="ts">
-import {Component, Ref, Vue} from 'vue-property-decorator';
+import {defineComponent, markRaw} from 'vue';
 import MapView from "./components/MapView.vue";
 import MapHelper from "./mapHelper";
 import ModelShell from "./mapHelper/model";
 
-@Component({
-  components: {MapView}
-})
-export default class App extends Vue {
-  @Ref() readonly mapView!: MapView;
-  mapHelper!: MapHelper
-  model!: ModelShell;
+export default defineComponent({
+  name: 'App',
+  components: {MapView},
+  data() {
+    //MapHelper 与 Cesium 模型对象不放进响应式，避免被 Proxy 包裹
+    return {
+      mapHelper: null as MapHelper | null,
+      model: null as ModelShell | null
+    };
+  },
+  methods: {
+    mapLoaded(_mapHelper: MapHelper) {
+      this.mapHelper = markRaw(_mapHelper);
+      this.test();
+    },
 
-  mapLoaded(_mapHelper: MapHelper) {
-    this.mapHelper = _mapHelper;
-    this.test();
-  }
-
-  private async test() {
-    const model = this.mapHelper.modelHelper.createModel({
-      id: '1',
-      url: '/MapCoreC/dist/Cesium/Models/CesiumAir/Cesium_Air.glb',
-      coordinate: [116.58266327220134, 35.35501742561701, 0]
-    });
-    if(model instanceof ModelShell) {
-      const modelLoaded = await model.render();
-      if (modelLoaded) {
-        model.focusMe();
-        this.model = model;
+    async test() {
+      const model = this.mapHelper!.modelHelper.createModel({
+        id: '1',
+        url: '/MapCoreC/dist/Cesium/Models/CesiumAir/Cesium_Air.glb',
+        coordinate: [116.58266327220134, 35.35501742561701, 0]
+      });
+      if (model instanceof ModelShell) {
+        const modelLoaded = await model.render();
+        if (modelLoaded) {
+          model.focusMe();
+          this.model = markRaw(model);
+        }
+      } else {
+        console.log(model)
       }
-    }else{
-      console.log(model)
+    },
+
+    buttonClick() {
+      const model = this.model!;
+      console.log(model.nativeModel.isDestroyed());
+      model.destroy();
+      console.log(model.nativeModel.isDestroyed());
     }
   }
-
-  private buttonClick() {
-    console.log(this.model.nativeModel.isDestroyed());
-    this.model.destroy();
-    console.log(this.model.nativeModel.isDestroyed());
-  }
-}
+});
 </script>
 
 <style>

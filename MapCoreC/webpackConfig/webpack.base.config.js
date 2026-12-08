@@ -1,5 +1,5 @@
 //公共环境配置
-const VueLoaderPlugin = require('vue-loader/lib/plugin')
+const {VueLoaderPlugin} = require('vue-loader')
 
 module.exports = {
   resolve: {

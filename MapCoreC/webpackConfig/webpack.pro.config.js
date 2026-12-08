@@ -1,4 +1,3 @@
-const {CleanWebpackPlugin} = require('clean-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 const {resolve} = require('path')
@@ -13,6 +12,10 @@ module.exports = {
     path: resolve(__dirname, '../dist'),
     filename: "mapCoreC.js",
     chunkFilename: "mapCoreC.[name].js",
+    //webpack5 内置清理，替代 clean-webpack-plugin；Cesium 静态资源需要保留
+    clean: {
+      keep: /^Cesium\//,
+    },
   },
   module: {
     rules: [
@@ -49,10 +52,6 @@ module.exports = {
     ]
   },
   plugins: [
-    new CleanWebpackPlugin({
-      cleanOnceBeforeBuildPatterns: ['**/*', '!Cesium/**', '!Cesium'],
-      cleanAfterEveryBuildPatterns: ['outLib', 'mapCoreC.js.LICENSE.txt']
-    }),
     new MiniCssExtractPlugin({
       filename: 'mapCoreC.css'
     }),
