@@ -1,3 +1,7 @@
 /.idea/
 /node_modules/
 dist/
+
+# 依赖锁文件统一使用 pnpm-lock.yaml；
+# package-lock.json 是 pnpm 迁移前的遗留文件，会锁在旧版本并让漏洞扫描重复告警。
+/package-lock.json

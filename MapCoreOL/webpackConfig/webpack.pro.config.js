@@ -1,4 +1,3 @@
-const {CleanWebpackPlugin} = require('clean-webpack-plugin');
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 const {resolve} = require('path')
 
@@ -12,6 +11,8 @@ module.exports = {
     path: resolve(__dirname, '../dist'),
     filename: "mapCoreOL.js",
     chunkFilename: "chunks/mapCoreOL.[name].js",
+    //webpack5 内置清理，替代 clean-webpack-plugin
+    clean: true,
   },
   module: {
     rules: [
@@ -48,9 +49,6 @@ module.exports = {
     ]
   },
   plugins: [
-    new CleanWebpackPlugin({
-      cleanAfterEveryBuildPatterns: ['outLib', 'mapCoreOL.js.LICENSE.txt']
-    }),
     // new MiniCssExtractPlugin({
     //   filename: 'mapCoreOL.css'
     // }),

@@ -3,8 +3,10 @@ const {resolve} = require('path');
 
 module.exports = {
   //devtool: 'eval-source-map',
+  //注意：pnpm 的 node_modules 全靠符号链接，关闭 symlinks 会导致 vue 等包内部的
+  //依赖（@vue/runtime-dom 等）解析失败，因此这里不能设为 false。
   resolve: {
-    symlinks: false,
+    symlinks: true,
   },
   devtool: 'eval-cheap-module-source-map',
   entry: resolve(__dirname, '../src/index.ts'),
@@ -27,7 +29,7 @@ module.exports = {
       {
         test: /\.css$/i,
         use: [
-          'vue-style-loader',
+          'style-loader',
           {
             loader: 'css-loader',
             options: {esModule: false}

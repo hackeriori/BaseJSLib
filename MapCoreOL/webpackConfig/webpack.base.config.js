@@ -1,5 +1,5 @@
 //公共环境配置
-const VueLoaderPlugin = require('vue-loader/lib/plugin')
+const {VueLoaderPlugin} = require('vue-loader')
 const webpack = require("webpack");
 const {resolve} = require('path');
 
@@ -33,6 +33,10 @@ module.exports = {
       // 'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV),
       'process.env.version': JSON.stringify(version),
       'process.env.projName': JSON.stringify(projName),
+      //Vue3 编译期特性开关，关闭后可按需 tree-shaking
+      __VUE_OPTIONS_API__: JSON.stringify(true),
+      __VUE_PROD_DEVTOOLS__: JSON.stringify(false),
+      __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: JSON.stringify(false),
     })
   ]
 };

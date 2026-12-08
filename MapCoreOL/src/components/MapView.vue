@@ -4,49 +4,47 @@
 </template>
 
 <script lang="ts">
-import {Component, Emit, Prop, Vue} from 'vue-property-decorator';
+import {defineComponent, markRaw} from 'vue';
 import MapHelper from "../mapHelper";
 import {MapOptions} from 'ol/PluggableMap'
 
-@Component({
-  name: 'MapView'
-})
-export default class MapView extends Vue {
-  // helper实例，此处巧妙利用未赋初始值不加入响应式数据。
-  mapHelper!: MapHelper
-
-  //是否手动初始化地图，通过initMap方法初始化
-  @Prop({
-    type: Boolean,
-    default: () => false
-  }) private readonly manualInit!: boolean;
-
-  //是否在地图完成后添加默认图层（例如高德地图）
-  @Prop({
-    type: Boolean,
-    default: () => true
-  }) private readonly addDefaultLayer!: boolean;
-
-  //地图加载完成事件
-  @Emit()
-  private mapLoaded(mapHelper: MapHelper) {
-  }
-
+export default defineComponent({
+  name: 'MapView',
+  props: {
+    //是否手动初始化地图，通过initMap方法初始化
+    manualInit: {
+      type: Boolean,
+      default: false
+    },
+    //是否在地图完成后添加默认图层（例如高德地图）
+    addDefaultLayer: {
+      type: Boolean,
+      default: true
+    }
+  },
+  emits: ['mapLoaded'],
+  data() {
+    //helper实例不放进响应式数据，避免 OpenLayers 对象被 Proxy 包裹
+    return {
+      mapHelper: null as MapHelper | null
+    };
+  },
   // 组件初始化时，根据Prop中manualInit的定义，初始化地图
-  private mounted() {
+  mounted() {
     if (!this.manualInit)
       this.initMap();
+  },
+  methods: {
+    //初始化地图
+    initMap(options?: MapOptions) {
+      const mapInitOptions: MapOptions = options || {};
+      mapInitOptions.target = this.$el as HTMLElement;
+      this.mapHelper = markRaw(new MapHelper(mapInitOptions, this.addDefaultLayer));
+      this.$emit('mapLoaded', this.mapHelper);
+      return this.mapHelper;
+    }
   }
-
-  //初始化地图
-  initMap(options?: MapOptions) {
-    const mapInitOptions: MapOptions = options || {};
-    mapInitOptions.target = this.$el as HTMLElement;
-    this.mapHelper = new MapHelper(mapInitOptions, this.addDefaultLayer);
-    this.mapLoaded(this.mapHelper);
-    return this.mapHelper;
-  }
-}
+});
 </script>
 
 <style scoped>
